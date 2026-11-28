@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT</title>
+</head>
+
+<body>
+    <h1>ROCK PAPER SCISSOR</h1>
+    <button onclick="game('rock')">ROCK</button>
+    <button onclick="game('paper')">PAPER</button>
+    <button onclick="game('scissor')">SCISSOR</button>
+
+    <p id="result">YOUR SCORE: 0 | COMPUTER SCORE: 0</p>
+    <p id="score">YOUR SCORE: 0 | COMPUTER SCORE: 0</p>
+
+    <script>
+        let userscore = 0
+        let computerscore = 0
+        function game(user) {
+            let computer = ["rock", "paper", "scissor"][
+                Math.floor(Math.random() * 3)
+            ];
+            if (user == computer) {
+                result.innerHTML = "...TIE...";
+            }
+            else if ((user == "rock") && (computer == "scissor") ||
+                (user == "paper") && (computer == "rock") ||
+                (user == "scissor") && (computer == "paper")) {
+                result.innerHTML = "You WIN";
+                userscore++;
+            } else {
+                result.innerHTML = "Computer Win";
+                computerscore++;
+            } result.innerHTML += "<br>Computer chose: " + computer;
+            score.innerHTML = "YOUR SCORE: " + userscore +
+                " | COMPUTER SCORE: " + computerscore;
+        }
+    </script>
+</body>
+
+</html>
