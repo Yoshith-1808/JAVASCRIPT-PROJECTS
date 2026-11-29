@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROJECT</title>
+    <title>Document</title>
 </head>
 
 <body>
@@ -13,30 +13,44 @@
     <button onclick="game('paper')">PAPER</button>
     <button onclick="game('scissor')">SCISSOR</button>
 
-    <p id="result">YOUR SCORE: 0 | COMPUTER SCORE: 0</p>
-    <p id="score">YOUR SCORE: 0 | COMPUTER SCORE: 0</p>
+    <p id="result">Choose your MOve</p>
+    <p id="moves"></p>
+    <p id="score">Your Score: 0 | Cmputer Score: 0</p>
+
+    <button onclick="resetgame()">RESET GAME ...</button>
 
     <script>
-        let userscore = 0
-        let computerscore = 0
+        let score = {
+            user: 0,
+            computer: 0,
+            tie: 0
+        }
+        let choice = ["rock", "paper", "scissor"]
         function game(user) {
-            let computer = ["rock", "paper", "scissor"][
-                Math.floor(Math.random() * 3)
+            let computer = choice[
+                Math.floor(Math.random() * choice.length)
             ];
             if (user == computer) {
-                result.innerHTML = "...TIE...";
+                document.getElementById("result").innerHTML = "TIE...";
+                score.tie++;
             }
-            else if ((user == "rock") && (computer == "scissor") ||
-                (user == "paper") && (computer == "rock") ||
-                (user == "scissor") && (computer == "paper")) {
-                result.innerHTML = "You WIN";
-                userscore++;
+            else if ((user == "rock") && (computer == "scissor") || (user == "paper") && (computer == "scissor") || (user == "scissor") && (user == "paper")) {
+                document.getElementById("result").innerHTML = "YOU WIN...!!!";
+                score.user++;
             } else {
-                result.innerHTML = "Computer Win";
-                computerscore++;
-            } result.innerHTML += "<br>Computer chose: " + computer;
-            score.innerHTML = "YOUR SCORE: " + userscore +
-                " | COMPUTER SCORE: " + computerscore;
+                document.getElementById("result").innerHTML = "COMPUTER WIN...";
+                score.computer++;
+            }
+            document.getElementById("moves").innerHTML = "Your Score: " + score.user + " | Computer Score: " + score.computer + " | Ties: " + score.tie;
+        }
+        function resetgame() {
+            score.user = 0;
+            score.computer = 0;
+            score.tie = 0;
+
+            document.getElementById("result").innerHTML = "Choose Your Move";
+            moves.innerHTML = "";
+            document.getElementById("score").innerHTML = "YOUR SCORE: 0 | COMPUTER SCORE: 0 | TIES: 0";
         }
     </script>
 </body>
