@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITAL CLOCK</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #070708;
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.05) 0%, transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.025) 0%, transparent 45%);
+            color: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+            padding: 24px;
+            overflow: hidden;
+        }
+
+        .clock-card {
+            position: relative;
+            padding: 56px 64px;
+            border-radius: 24px;
+            background: rgba(16, 16, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            text-align: center;
+            animation: fadeFloat 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .clock-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 40px 90px rgba(0, 0, 0, 0.95),
+                0 0 40px rgba(255, 255, 255, 0.03),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .clock-card::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shimmerLine 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeFloat {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes shimmerLine {
+
+            0%,
+            100% {
+                opacity: 0.25;
+                transform: scaleX(0.75);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scaleX(1.1);
+            }
+        }
+
+        #greetings {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: #8e8e93;
+            margin-bottom: 18px;
+        }
+
+        #clock {
+            font-size: clamp(2.8rem, 8vw, 5.2rem);
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+            color: #fafafa;
+            text-shadow: 0 0 28px rgba(255, 255, 255, 0.12);
+            line-height: 1.1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock-card">
+        <h1 id="greetings">HELLO</h1>
+        <h2 id="clock">00:00:00</h2>
+    </div>
+
+    <script>
+        function updateClock() {
+            let now = new Date();
+            let hours = now.getHours();
+            let min = now.getMinutes();
+            let sec = now.getSeconds();
+            let time = hours + ": " + min + ": " + sec
+            document.getElementById("clock").innerHTML = time;
+
+            let message = ""
+            if (hours < 12)
+                message = "Good Morning !";
+            else if (hours < 17)
+                message = "Good Afternoon!!";
+            else
+                message = "Good Evening";
+            document.getElementById("greetings").innerHTML = message;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+
+</html>
