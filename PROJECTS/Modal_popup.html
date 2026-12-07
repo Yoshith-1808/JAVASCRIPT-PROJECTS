@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Popup & FAQ</title>
+</head>
+
+<body>
+    <h1>FAQ</h1>
+    <h3 onclick="toggleAnswer(1)">1. What is JavaScript?</h3>
+    <p id="answer1" style="display: none;">JavaScript is a programming language used to make websites interactive.</p>
+
+    <h3 onclick="toggleAnswer(2)">2. What is HTML?</h3>
+    <p id="answer2" style="display: none;">HTML is used to create the structure of web pages</p>
+
+    <h3 onclick="toggleAnswer(3)">3. What is CSS?</h3>
+    <p id="answer3" style="display: none;">CSS is used to style web pages.</p>
+
+
+    <h1>Modal Popup</h1>
+    <button onclick="OpenModal()">Open Modal</button>
+    <div id="modal" style="display: none;">
+        <h2>WELCOME ...!</h2>
+        <h3>This is a simple modal popup...</h3>
+        <button onclick="closeModal()">Close</button>
+    </div>
+
+
+
+    <script>
+        function toggleAnswer(number) {
+            let answer = document.getElementById("answer" + number);
+            if (answer.style.display === "none")
+                answer.style.display = "block";
+            else
+                answer.style.display = "none";
+        }
+        function OpenModal() {
+            document.getElementById("modal").style.display = "block";
+        }
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+
+    </script>
+</body>
+
+</html>
